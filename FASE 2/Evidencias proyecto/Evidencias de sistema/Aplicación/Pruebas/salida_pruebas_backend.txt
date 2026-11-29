@@ -1,0 +1,203 @@
+Found 148 test(s).
+Creating test database for alias 'default' ('test_apt')...
+Operations to perform:
+  Synchronize unmigrated apps: humanize, messages, rest_framework, staticfiles, web
+  Apply all migrations: admin, auth, authtoken, contenttypes, core, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying core.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying authtoken.0001_initial... OK
+  Applying authtoken.0002_auto_20160226_1747... OK
+  Applying authtoken.0003_tokenproxy... OK
+  Applying authtoken.0004_alter_tokenproxy_options... OK
+  Applying core.0002_fotos_y_ubicacion_referencial... OK
+  Applying core.0003_regiones_y_comunas... OK
+  Applying core.0004_vehiculos_marcas_modelos... OK
+  Applying core.0005_pagos_webpay... OK
+  Applying core.0006_validaciones_y_telefono_usuario... OK
+  Applying core.0007_catalogo_vehiculos_2006... OK
+  Applying core.0008_recordatorios_suscripcion... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_aplica_los_filtros_de_datos (api.tests.ApiInternaTests.test_aplica_los_filtros_de_datos) ... ok
+test_entrega_sucursales_visibles_con_coordenadas_y_sin_distancia (api.tests.ApiInternaTests.test_entrega_sucursales_visibles_con_coordenadas_y_sin_distancia) ... ok
+test_sin_clave_o_con_clave_incorrecta_se_rechaza (api.tests.ApiInternaTests.test_sin_clave_o_con_clave_incorrecta_se_rechaza) ... ok
+test_cuenta_suspendida_no_entra (api.tests.AuthApiTests.test_cuenta_suspendida_no_entra) ... ok
+test_la_misma_cuenta_sirve_en_web_y_movil (api.tests.AuthApiTests.test_la_misma_cuenta_sirve_en_web_y_movil)
+La API y la web comparten la tabla usuario: el login web funciona con la cuenta creada por la API. ... ok
+test_login_incorrecto_y_bloqueo_tras_5_intentos (api.tests.AuthApiTests.test_login_incorrecto_y_bloqueo_tras_5_intentos) ... ok
+test_login_ok_yo_y_logout (api.tests.AuthApiTests.test_login_ok_yo_y_logout) ... ok
+test_registro_devuelve_token_y_usuario (api.tests.AuthApiTests.test_registro_devuelve_token_y_usuario) ... ok
+test_registro_rechaza_correo_repetido_y_clave_debil (api.tests.AuthApiTests.test_registro_rechaza_correo_repetido_y_clave_debil) ... ok
+test_api_publica_y_api_interna_entregan_las_mismas_sucursales (api.tests.BusquedaApiTests.test_api_publica_y_api_interna_entregan_las_mismas_sucursales)
+El respaldo (API pública) y la fuente del servicio geográfico (API interna) salen de la misma función. ... ok
+test_busqueda_por_comuna_ordenada_por_distancia (api.tests.BusquedaApiTests.test_busqueda_por_comuna_ordenada_por_distancia) ... ok
+test_busqueda_por_region_tipo_y_marca (api.tests.BusquedaApiTests.test_busqueda_por_region_tipo_y_marca) ... ok
+test_busqueda_por_ubicacion_y_radio_sin_sesion (api.tests.BusquedaApiTests.test_busqueda_por_ubicacion_y_radio_sin_sesion) ... ok
+test_catalogos_publicos (api.tests.BusquedaApiTests.test_catalogos_publicos) ... ok
+test_ficha_publica_y_404_si_no_visible (api.tests.BusquedaApiTests.test_ficha_publica_y_404_si_no_visible) ... ok
+test_filtros_y_mensaje_sin_resultados (api.tests.BusquedaApiTests.test_filtros_y_mensaje_sin_resultados) ... ok
+test_modelos_por_marca_y_tipo (api.tests.BusquedaApiTests.test_modelos_por_marca_y_tipo) ... ok
+test_radio_invalido_devuelve_400 (api.tests.BusquedaApiTests.test_radio_invalido_devuelve_400) ... ok
+test_crud_de_vehiculos (api.tests.VehiculosYAtencionesApiTests.test_crud_de_vehiculos) ... ok
+test_fecha_futura_y_taller_no_activo_se_rechazan (api.tests.VehiculosYAtencionesApiTests.test_fecha_futura_y_taller_no_activo_se_rechazan) ... ok
+test_flujo_declarar_confirmar_evaluar (api.tests.VehiculosYAtencionesApiTests.test_flujo_declarar_confirmar_evaluar) ... ok
+test_un_propietario_no_resuelve_atenciones_de_otro_taller (api.tests.VehiculosYAtencionesApiTests.test_un_propietario_no_resuelve_atenciones_de_otro_taller) ... ok
+test_vehiculos_requieren_sesion_y_rol_cliente (api.tests.VehiculosYAtencionesApiTests.test_vehiculos_requieren_sesion_y_rol_cliente) ... ok
+test_cliente_declara_y_queda_pendiente (web.tests.AtencionesYEvaluacionesWebTests.test_cliente_declara_y_queda_pendiente) ... ok
+test_fecha_futura_y_comentario_largo_se_rechazan (web.tests.AtencionesYEvaluacionesWebTests.test_fecha_futura_y_comentario_largo_se_rechazan) ... ok
+test_no_se_evalua_sin_confirmacion_y_el_propietario_confirma (web.tests.AtencionesYEvaluacionesWebTests.test_no_se_evalua_sin_confirmacion_y_el_propietario_confirma) ... ok
+test_reportar_evaluacion_y_moderarla (web.tests.AtencionesYEvaluacionesWebTests.test_reportar_evaluacion_y_moderarla) ... ok
+test_comuna_y_5_km_solo_cercanos_ordenados (web.tests.BusquedaTests.test_comuna_y_5_km_solo_cercanos_ordenados) ... ok
+test_destacado_tiene_prioridad_sin_excluir_al_resto (web.tests.BusquedaTests.test_destacado_tiene_prioridad_sin_excluir_al_resto) ... ok
+test_distancia_haversine (web.tests.BusquedaTests.test_distancia_haversine) ... ok
+test_filtros_combinados (web.tests.BusquedaTests.test_filtros_combinados) ... ok
+test_ordenar_por_valoracion_y_precio (web.tests.BusquedaTests.test_ordenar_por_valoracion_y_precio) ... ok
+test_portada_y_buscador_funcionan_sin_iniciar_sesion (web.tests.BusquedaTests.test_portada_y_buscador_funcionan_sin_iniciar_sesion) ... ok
+test_radio_mayor_incluye_todos_por_distancia (web.tests.BusquedaTests.test_radio_mayor_incluye_todos_por_distancia) ... ok
+test_respaldo_de_busqueda_sin_sesion_y_radio_fuera_de_rango (web.tests.BusquedaTests.test_respaldo_de_busqueda_sin_sesion_y_radio_fuera_de_rango) ... ok
+test_suscripcion_vencida_pierde_el_destacado_pero_sigue_visible (web.tests.BusquedaTests.test_suscripcion_vencida_pierde_el_destacado_pero_sigue_visible) ... ok
+test_taller_sin_inscripcion_pagada_no_aparece (web.tests.BusquedaTests.test_taller_sin_inscripcion_pagada_no_aparece) ... ok
+test_ubicacion_del_navegador (web.tests.BusquedaTests.test_ubicacion_del_navegador) ... ok
+test_clave_corta_o_sin_numeros_se_rechaza (web.tests.CuentasTests.test_clave_corta_o_sin_numeros_se_rechaza) ... ok
+test_control_de_acceso_por_rol (web.tests.CuentasTests.test_control_de_acceso_por_rol) ... ok
+test_correo_repetido_no_crea_cuenta_duplicada (web.tests.CuentasTests.test_correo_repetido_no_crea_cuenta_duplicada) ... ok
+test_cuenta_suspendida_no_ingresa (web.tests.CuentasTests.test_cuenta_suspendida_no_ingresa) ... ok
+test_ingreso_correcto_e_incorrecto (web.tests.CuentasTests.test_ingreso_correcto_e_incorrecto) ... ok
+test_la_clave_se_guarda_con_hash (web.tests.CuentasTests.test_la_clave_se_guarda_con_hash) ... ok
+test_registro_crea_cuenta_e_inicia_sesion (web.tests.CuentasTests.test_registro_crea_cuenta_e_inicia_sesion) ... ok
+test_rut_de_taller_unico (web.tests.CuentasTests.test_rut_de_taller_unico) ... ok
+test_rut_valido_e_invalido (web.tests.CuentasTests.test_rut_valido_e_invalido) ... ok
+test_sesion_expira_a_los_30_minutos (web.tests.CuentasTests.test_sesion_expira_a_los_30_minutos) ... ok
+test_comparar_con_un_solo_taller_pide_al_menos_2 (web.tests.FichaYComparacionTests.test_comparar_con_un_solo_taller_pide_al_menos_2) ... ok
+test_comparar_hasta_3_y_no_admite_un_cuarto (web.tests.FichaYComparacionTests.test_comparar_hasta_3_y_no_admite_un_cuarto) ... ok
+test_evaluacion_oculta_no_cuenta_en_el_promedio (web.tests.FichaYComparacionTests.test_evaluacion_oculta_no_cuenta_en_el_promedio) ... ok
+test_ficha_muestra_datos_y_oculta_talleres_no_visibles (web.tests.FichaYComparacionTests.test_ficha_muestra_datos_y_oculta_talleres_no_visibles) ... ok
+test_notas_fuera_de_1_a_5_las_rechaza_la_base (web.tests.FichaYComparacionTests.test_notas_fuera_de_1_a_5_las_rechaza_la_base) ... ok
+test_precio_min_no_puede_superar_al_max (web.tests.FichaYComparacionTests.test_precio_min_no_puede_superar_al_max) ... ok
+test_precio_promedio_con_3_talleres_y_datos_insuficientes_con_menos (web.tests.FichaYComparacionTests.test_precio_promedio_con_3_talleres_y_datos_insuficientes_con_menos) ... ok
+test_puntaje_global_es_promedio_simple_de_los_4_criterios (web.tests.FichaYComparacionTests.test_puntaje_global_es_promedio_simple_de_los_4_criterios) ... ok
+test_una_sola_evaluacion_por_atencion (web.tests.FichaYComparacionTests.test_una_sola_evaluacion_por_atencion) ... ok
+test_cliente_no_puede_subir_fotos (web.tests.FotosWebTests.test_cliente_no_puede_subir_fotos) ... ok
+test_exige_texto_alternativo (web.tests.FotosWebTests.test_exige_texto_alternativo) ... ok
+test_galeria_agregar_limite_y_eliminar (web.tests.FotosWebTests.test_galeria_agregar_limite_y_eliminar) ... ok
+test_guardar_la_sucursal_desde_el_panel_quita_la_marca_referencial (web.tests.FotosWebTests.test_guardar_la_sucursal_desde_el_panel_quita_la_marca_referencial) ... ok
+test_rechaza_archivos_que_no_son_imagen_y_formatos_no_permitidos (web.tests.FotosWebTests.test_rechaza_archivos_que_no_son_imagen_y_formatos_no_permitidos) ... ok
+test_sin_foto_se_muestra_la_imagen_referencial (web.tests.FotosWebTests.test_sin_foto_se_muestra_la_imagen_referencial) ... ok
+test_subir_foto_principal_la_optimiza_y_aparece_en_la_ficha (web.tests.FotosWebTests.test_subir_foto_principal_la_optimiza_y_aparece_en_la_ficha) ... ok
+test_el_formulario_de_sucursal_entrega_los_centros_de_comuna (web.tests.MapaTests.test_el_formulario_de_sucursal_entrega_los_centros_de_comuna) ... ok
+test_el_proveedor_se_cambia_sin_tocar_el_javascript (web.tests.MapaTests.test_el_proveedor_se_cambia_sin_tocar_el_javascript) ... ok
+test_la_ficha_entrega_las_sucursales_como_json_seguro (web.tests.MapaTests.test_la_ficha_entrega_las_sucursales_como_json_seguro) ... ok
+test_las_imagenes_referenciales_estan_en_el_proyecto_y_acreditadas (web.tests.MapaTests.test_las_imagenes_referenciales_estan_en_el_proyecto_y_acreditadas) ... ok
+test_toda_pagina_entrega_la_configuracion_del_mapa (web.tests.MapaTests.test_toda_pagina_entrega_la_configuracion_del_mapa) ... ok
+test_cliente_no_entra_al_panel (web.tests.PanelPropietarioWebTests.test_cliente_no_entra_al_panel) ... ok
+test_crear_sucursal_con_coordenadas_especialidades_y_vehiculos (web.tests.PanelPropietarioWebTests.test_crear_sucursal_con_coordenadas_especialidades_y_vehiculos) ... ok
+test_inscripcion_aprobada_activa_el_taller_y_rechazada_no (web.tests.PanelPropietarioWebTests.test_inscripcion_aprobada_activa_el_taller_y_rechazada_no)
+Reglas y efectos del pago con la pasarela simulada (las pruebas de Webpay están en PagosWebpayTests). ... ok
+test_la_comuna_debe_ser_de_la_region_y_hay_que_indicar_tipos (web.tests.PanelPropietarioWebTests.test_la_comuna_debe_ser_de_la_region_y_hay_que_indicar_tipos) ... ok
+test_no_se_elimina_la_unica_sucursal (web.tests.PanelPropietarioWebTests.test_no_se_elimina_la_unica_sucursal) ... ok
+test_propietario_sin_taller_es_enviado_a_crearlo (web.tests.PanelPropietarioWebTests.test_propietario_sin_taller_es_enviado_a_crearlo) ... ok
+test_publicar_precio_y_validar_rango (web.tests.PanelPropietarioWebTests.test_publicar_precio_y_validar_rango) ... ok
+test_rut_invalido_o_repetido (web.tests.PanelPropietarioWebTests.test_rut_invalido_o_repetido) ... ok
+test_suscripcion_contratar_renovar_cancelar (web.tests.PanelPropietarioWebTests.test_suscripcion_contratar_renovar_cancelar) ... ok
+test_bloqueo_tras_5_intentos_fallidos (web.tests.SeguridadWebTests.test_bloqueo_tras_5_intentos_fallidos) ... ok
+test_indicadores_solo_staff (web.tests.SeguridadWebTests.test_indicadores_solo_staff) ... ok
+test_recuperar_contrasena_envia_correo (web.tests.SeguridadWebTests.test_recuperar_contrasena_envia_correo) ... ok
+test_anio_o_patente_invalidos_se_rechazan_con_el_formato (web.tests.VehiculosTests.test_anio_o_patente_invalidos_se_rechazan_con_el_formato) ... ok
+test_la_patente_se_valida_segun_el_tipo_de_vehiculo (web.tests.VehiculosTests.test_la_patente_se_valida_segun_el_tipo_de_vehiculo) ... ok
+test_modelo_de_otra_marca_o_tipo_se_rechaza_y_otro_requiere_texto (web.tests.VehiculosTests.test_modelo_de_otra_marca_o_tipo_se_rechaza_y_otro_requiere_texto) ... ok
+test_no_se_puede_tocar_el_vehiculo_de_otro (web.tests.VehiculosTests.test_no_se_puede_tocar_el_vehiculo_de_otro) ... ok
+test_patentes_validas (web.tests.VehiculosTests.test_patentes_validas) ... ok
+test_registrar_editar_y_dar_de_baja (web.tests.VehiculosTests.test_registrar_editar_y_dar_de_baja) ... ok
+test_cp_09_03_atencion_rechazada_no_se_puede_evaluar (web.tests_etapa5.CasosDelPlanTests.test_cp_09_03_atencion_rechazada_no_se_puede_evaluar) ... ok
+test_cp_16_02_taller_suspendido_deja_de_aparecer (web.tests_etapa5.CasosDelPlanTests.test_cp_16_02_taller_suspendido_deja_de_aparecer) ... ok
+test_cp_17_01_cambiar_el_periodo_recalcula_los_indicadores (web.tests_etapa5.CasosDelPlanTests.test_cp_17_01_cambiar_el_periodo_recalcula_los_indicadores) ... ok
+test_catalogo_ampliado (web.tests_etapa5.CatalogoTests.test_catalogo_ampliado) ... ok
+test_marcas_por_texto_y_tipo (web.tests_etapa5.CatalogoTests.test_marcas_por_texto_y_tipo) ... ok
+test_modelos_por_texto (web.tests_etapa5.CatalogoTests.test_modelos_por_texto) ... ok
+test_buscar_para_mi_vehiculo_entrega_tipo_y_marca (web.tests_etapa5.CoberturaTests.test_buscar_para_mi_vehiculo_entrega_tipo_y_marca) ... ok
+test_el_servicio_geografico_recibe_la_misma_cobertura (web.tests_etapa5.CoberturaTests.test_el_servicio_geografico_recibe_la_misma_cobertura) ... ok
+test_exclusivo_de_una_marca_no_aparece_al_buscar_otra (web.tests_etapa5.CoberturaTests.test_exclusivo_de_una_marca_no_aparece_al_buscar_otra) ... ok
+test_formulario_todas_o_solo_estas_marcas (web.tests_etapa5.CoberturaTests.test_formulario_todas_o_solo_estas_marcas) ... ok
+test_solo_motos_no_aparece_al_buscar_autos_y_se_etiqueta (web.tests_etapa5.CoberturaTests.test_solo_motos_no_aparece_al_buscar_autos_y_se_etiqueta) ... ok
+test_guardar_y_leer_varias_marcas (web.tests_etapa5.MarcasDeLaSucursalTests.test_guardar_y_leer_varias_marcas) ... ok
+test_quitar_todas_las_marcas_vuelve_a_multimarca (web.tests_etapa5.MarcasDeLaSucursalTests.test_quitar_todas_las_marcas_vuelve_a_multimarca) ... ok
+test_api_de_la_app_entrega_el_aviso (web.tests_etapa5.RecordatoriosTests.test_api_de_la_app_entrega_el_aviso) ... ok
+test_aviso_en_el_panel_con_boton_renovar (web.tests_etapa5.RecordatoriosTests.test_aviso_en_el_panel_con_boton_renovar) ... ok
+test_aviso_urgente_un_dia_antes_y_vencida (web.tests_etapa5.RecordatoriosTests.test_aviso_urgente_un_dia_antes_y_vencida) ... ok
+test_cancelada_no_avisa (web.tests_etapa5.RecordatoriosTests.test_cancelada_no_avisa) ... ok
+test_comando_con_fecha_simulada (web.tests_etapa5.RecordatoriosTests.test_comando_con_fecha_simulada) ... ok
+test_correos_en_cada_hito_sin_repetir (web.tests_etapa5.RecordatoriosTests.test_correos_en_cada_hito_sin_repetir) ... ok
+test_renovada_no_avisa_vencimiento (web.tests_etapa5.RecordatoriosTests.test_renovada_no_avisa_vencimiento) ... ok
+test_sin_aviso_si_faltan_mas_de_7_dias (web.tests_etapa5.RecordatoriosTests.test_sin_aviso_si_faltan_mas_de_7_dias) ... ok
+test_comentario_y_reporte_sin_html (web.tests_etapa5.ValidacionesTests.test_comentario_y_reporte_sin_html) ... ok
+test_los_formularios_llevan_las_reglas_para_el_navegador (web.tests_etapa5.ValidacionesTests.test_los_formularios_llevan_las_reglas_para_el_navegador) ... ok
+test_nombres_de_persona (web.tests_etapa5.ValidacionesTests.test_nombres_de_persona) ... ok
+test_perfil_edita_nombre_y_telefono (web.tests_etapa5.ValidacionesTests.test_perfil_edita_nombre_y_telefono) ... ok
+test_precios_enteros_positivos_con_maximo (web.tests_etapa5.ValidacionesTests.test_precios_enteros_positivos_con_maximo) ... ok
+test_registro_web_y_api_rechazan_nombre_invalido_sin_crear_cuenta (web.tests_etapa5.ValidacionesTests.test_registro_web_y_api_rechazan_nombre_invalido_sin_crear_cuenta) ... ok
+test_taller_y_sucursal_validan_telefono_html_y_direccion (web.tests_etapa5.ValidacionesTests.test_taller_y_sucursal_validan_telefono_html_y_direccion) ... ok
+test_telefonos_chilenos_de_9_digitos (web.tests_etapa5.ValidacionesTests.test_telefonos_chilenos_de_9_digitos) ... ok
+test_el_retorno_a_la_app_solo_acepta_direcciones_de_la_app (web.tests_pagos.IntegracionWebMovilTests.test_el_retorno_a_la_app_solo_acepta_direcciones_de_la_app) ... ok
+test_inscripcion_pagada_en_la_web_hace_visible_el_taller_en_la_api_de_la_app (web.tests_pagos.IntegracionWebMovilTests.test_inscripcion_pagada_en_la_web_hace_visible_el_taller_en_la_api_de_la_app) ... ok
+test_pago_iniciado_en_la_app_se_confirma_en_el_servidor_y_la_app_consulta_el_resultado (web.tests_pagos.IntegracionWebMovilTests.test_pago_iniciado_en_la_app_se_confirma_en_el_servidor_y_la_app_consulta_el_resultado) ... ok
+test_vehiculo_creado_en_la_app_aparece_en_la_web (web.tests_pagos.IntegracionWebMovilTests.test_vehiculo_creado_en_la_app_aparece_en_la_web) ... ok
+test_anulacion_del_usuario_llega_por_post_sin_csrf_y_no_confirma (web.tests_pagos.PagosWebpayTests.test_anulacion_del_usuario_llega_por_post_sin_csrf_y_no_confirma) ... ok
+test_error_en_el_formulario_trae_ambos_tokens (web.tests_pagos.PagosWebpayTests.test_error_en_el_formulario_trae_ambos_tokens) ... ok
+test_iniciar_crea_pago_pendiente_y_envia_el_token_a_webpay_por_post (web.tests_pagos.PagosWebpayTests.test_iniciar_crea_pago_pendiente_y_envia_el_token_a_webpay_por_post) ... ok
+test_pago_aprobado_activa_el_taller_y_muestra_el_comprobante (web.tests_pagos.PagosWebpayTests.test_pago_aprobado_activa_el_taller_y_muestra_el_comprobante) ... ok
+test_pago_rechazado_no_activa_el_taller (web.tests_pagos.PagosWebpayTests.test_pago_rechazado_no_activa_el_taller) ... ok
+test_pendientes_sin_retorno_vencen_sin_cobro (web.tests_pagos.PagosWebpayTests.test_pendientes_sin_retorno_vencen_sin_cobro) ... ok
+test_por_defecto_usa_las_credenciales_publicas_de_integracion (web.tests_pagos.PagosWebpayTests.test_por_defecto_usa_las_credenciales_publicas_de_integracion) ... ok
+test_retorno_sin_parametros_se_rechaza (web.tests_pagos.PagosWebpayTests.test_retorno_sin_parametros_se_rechaza) ... ok
+test_si_el_monto_o_la_orden_no_coinciden_se_rechaza_aunque_diga_autorizado (web.tests_pagos.PagosWebpayTests.test_si_el_monto_o_la_orden_no_coinciden_se_rechaza_aunque_diga_autorizado) ... ok
+test_si_falla_el_commit_se_consulta_el_estado_antes_de_decidir (web.tests_pagos.PagosWebpayTests.test_si_falla_el_commit_se_consulta_el_estado_antes_de_decidir) ... Webpay commit falló para APT17-4722686d: message: sin respuesta, code: 500
+ok
+test_si_webpay_no_crea_la_transaccion_se_informa_al_usuario (web.tests_pagos.PagosWebpayTests.test_si_webpay_no_crea_la_transaccion_se_informa_al_usuario) ... Webpay create falló para APT18-de51f8c5: message: credenciales inválidas, code: 401
+ok
+test_sin_comunicacion_con_transbank_el_pago_queda_en_error_sin_cambios (web.tests_pagos.PagosWebpayTests.test_sin_comunicacion_con_transbank_el_pago_queda_en_error_sin_cambios) ... Webpay commit falló para APT19-999497d2: OSError('red caída')
+Webpay status falló para APT19-999497d2: OSError('red caída')
+ok
+test_suscripcion_exige_inscripcion_y_luego_suma_30_dias (web.tests_pagos.PagosWebpayTests.test_suscripcion_exige_inscripcion_y_luego_suma_30_dias) ... ok
+test_tiempo_agotado_solo_trae_la_orden_y_la_sesion (web.tests_pagos.PagosWebpayTests.test_tiempo_agotado_solo_trae_la_orden_y_la_sesion) ... ok
+test_un_token_no_se_confirma_dos_veces (web.tests_pagos.PagosWebpayTests.test_un_token_no_se_confirma_dos_veces) ... ok
+test_concepto_desconocido_se_rechaza (web.tests_pagos.PermisosPagosTests.test_concepto_desconocido_se_rechaza) ... ok
+test_un_cliente_no_puede_pagar (web.tests_pagos.PermisosPagosTests.test_un_cliente_no_puede_pagar) ... ok
+test_un_propietario_no_ve_el_comprobante_de_otro_taller (web.tests_pagos.PermisosPagosTests.test_un_propietario_no_ve_el_comprobante_de_otro_taller) ... ok
+test_anulado_ofrece_reintentar (web.tests_pagos.ResumenYResultadoTests.test_anulado_ofrece_reintentar) ... ok
+test_el_resumen_de_la_suscripcion_muestra_la_vigencia (web.tests_pagos.ResumenYResultadoTests.test_el_resumen_de_la_suscripcion_muestra_la_vigencia) ... ok
+test_el_resumen_muestra_concepto_monto_y_aviso_sin_crear_el_pago (web.tests_pagos.ResumenYResultadoTests.test_el_resumen_muestra_concepto_monto_y_aviso_sin_crear_el_pago) ... ok
+test_en_integracion_avisa_del_banco_simulado (web.tests_pagos.ResumenYResultadoTests.test_en_integracion_avisa_del_banco_simulado) ... ok
+test_error_de_comunicacion_muestra_error_y_permite_reintentar (web.tests_pagos.ResumenYResultadoTests.test_error_de_comunicacion_muestra_error_y_permite_reintentar) ... Webpay commit falló para APT25-026fee49: message: sin conexión, code: 0
+Webpay status falló para APT25-026fee49: message: sin conexión, code: 0
+ok
+test_la_app_recibe_la_proxima_vigencia_y_el_ambiente (web.tests_pagos.ResumenYResultadoTests.test_la_app_recibe_la_proxima_vigencia_y_el_ambiente) ... ok
+test_la_vigencia_de_una_renovacion_empieza_al_vencer_la_actual (web.tests_pagos.ResumenYResultadoTests.test_la_vigencia_de_una_renovacion_empieza_al_vencer_la_actual) ... ok
+test_rechazado_ofrece_reintentar_y_volver_al_panel (web.tests_pagos.ResumenYResultadoTests.test_rechazado_ofrece_reintentar_y_volver_al_panel) ... ok
+test_un_cliente_no_ve_el_resumen (web.tests_pagos.ResumenYResultadoTests.test_un_cliente_no_ve_el_resumen) ... ok
+test_un_concepto_que_no_se_puede_pagar_vuelve_al_panel (web.tests_pagos.ResumenYResultadoTests.test_un_concepto_que_no_se_puede_pagar_vuelve_al_panel) ... ok
+
+----------------------------------------------------------------------
+Ran 148 tests in 18.552s
+
+OK
+Destroying test database for alias 'default' ('test_apt')...
